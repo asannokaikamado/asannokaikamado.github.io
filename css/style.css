@@ -155,9 +155,16 @@ section { padding: 96px 0; }
 -------------------------------------*/
 .menu-sec { background: var(--cream); }
 .menu-grid { display: grid; grid-template-columns: minmax(0, 420px) 1fr; gap: 72px; align-items: center; }
-.menu-paper { position: relative; background: var(--white); padding: 14px; border-radius: 8px; box-shadow: 0 18px 36px -18px rgba(75, 51, 36, .45); transform: rotate(-2deg); }
-.menu-paper .tape { position: absolute; top: -14px; left: 50%; width: 110px; height: 28px; background: rgba(255, 211, 107, .8); transform: translateX(-50%) rotate(3deg); }
-.menu-paper a { display: block; }
+/* 献立表の重なり：--pos は手前から何枚目か（0=手前）、--behind は後ろの枚数 */
+.menu-stack { --dx: 16px; --dy: 46px; display: grid; isolation: isolate; padding: calc(var(--dy) * var(--behind)) calc(var(--dx) * var(--behind)) 0 0; }
+.kondate { grid-area: 1 / 1; position: relative; z-index: calc(10 - var(--pos)); display: block; background: var(--white); padding: 0 14px 14px; border-radius: 8px; text-decoration: none; box-shadow: 0 10px 28px -10px rgba(75, 51, 36, .45); transform: translate(calc(var(--dx) * var(--pos)), calc(var(--dy) * var(--pos) * -1)) rotate(calc(-1.5deg + 1.5deg * var(--pos))); transition: transform .45s cubic-bezier(.3, 1.2, .5, 1), background .2s; }
+.kondate-label { display: flex; align-items: center; justify-content: space-between; height: 46px; font-size: 15px; font-weight: 900; }
+.kondate-label::after { content: "見る"; font-size: 12px; font-weight: 700; color: var(--orange); background: var(--orange-soft); border-radius: 999px; padding: 1px 12px; }
+.kondate.is-front .kondate-label::after { content: "拡大"; }
+.kondate:not(.is-front):hover { background: var(--orange-soft); }
+.kondate img { width: 100%; aspect-ratio: 3 / 4; object-fit: contain; }
+.kondate-hint { text-align: center; font-size: 13px; color: var(--brown-soft); margin-top: 22px; }
+.kondate-hint.is-past { color: var(--orange-dark); font-weight: 700; }
 .bubble { position: relative; background: var(--white); border-radius: 20px; padding: 20px 24px; font-size: 17px; font-weight: 700; margin: 4px 0 28px; }
 .bubble::before { content: ""; position: absolute; left: -12px; top: 28px; border: 8px solid transparent; border-right: 14px solid var(--white); border-left: 0; }
 .bubble b { color: var(--orange); font-size: 22px; }
@@ -235,7 +242,7 @@ section { padding: 96px 0; }
   .sticker b { font-size: 24px; }
   .sl-card { flex-basis: calc((100% - 24px) / 2); }
   .menu-grid { grid-template-columns: 1fr; gap: 48px; }
-  .menu-paper { max-width: 380px; margin: 0 auto; }
+  .menu-papers { width: 100%; max-width: 420px; margin: 0 auto; }
   .bubble::before { display: none; }
   .steps { grid-template-columns: 1fr; gap: 28px; }
   .steps::before { top: 44px; bottom: 44px; left: 50%; right: auto; border-top: 0; border-left: 4px dashed #e7c9a8; }
@@ -267,5 +274,5 @@ section { padding: 96px 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn, .sl-card, .c-card { transition: none; }
+  .btn, .sl-card, .c-card, .kondate { transition: none; }
 }

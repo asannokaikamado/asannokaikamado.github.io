@@ -401,10 +401,25 @@
 
   <section class="menu-sec" id="menu">
     <div class="wrap menu-grid">
-      <div class="menu-paper">
-        <span class="tape" aria-hidden="true"></span>
-        <!-- 献立表は img/今月の献立.JPG を差し替えるだけで更新されます（ファイル名はそのまま） -->
-        <a href="img/今月の献立.JPG" target="_blank" rel="noopener" data-kondate><img src="img/今月の献立.JPG" alt="今月の献立表。日替わり弁当A・Bの毎日のおかず" width="1108" height="1477" loading="lazy" decoding="async" data-kondate></a>
+      <div class="menu-papers">
+        <!-- 手前は img/今月の献立.JPG、後ろは img/kondate_old/ の新しい順。「python tools/update_kondate.py」で作り直されます -->
+        <!-- kondate:start -->
+        <div class="menu-stack" id="kondateStack" style="--behind: 2">
+          <a class="kondate" style="--pos: 0" href="img/今月の献立.JPG" target="_blank" rel="noopener" data-title="最新" data-kondate>
+            <span class="kondate-label">最新の献立</span>
+            <img src="img/今月の献立.JPG" alt="今月の献立表。日替わり弁当A・Bの毎日のおかず" width="1108" height="1477" loading="lazy" decoding="async" data-kondate>
+          </a>
+          <a class="kondate" style="--pos: 1" href="img/kondate_old/今月の献立(202612).JPG" target="_blank" rel="noopener" data-title="2026年12月">
+            <span class="kondate-label">12月の献立</span>
+            <img src="img/kondate_old/今月の献立(202612).JPG" alt="2026年12月の献立表。日替わり弁当A・Bの毎日のおかず" width="960" height="1280" loading="lazy" decoding="async">
+          </a>
+          <a class="kondate" style="--pos: 2" href="img/kondate_old/今月の献立(202611).JPG" target="_blank" rel="noopener" data-title="2026年11月">
+            <span class="kondate-label">11月の献立</span>
+            <img src="img/kondate_old/今月の献立(202611).JPG" alt="2026年11月の献立表。日替わり弁当A・Bの毎日のおかず" width="960" height="1280" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <!-- kondate:end -->
+        <p class="kondate-hint" id="kondateHint" aria-live="polite">後ろの紙をタップすると、前の月も見られます。</p>
       </div>
       <div class="menu-text">
         <div class="sec-head left"><span class="sub">MENU</span><h2>今月の献立</h2></div>
@@ -416,7 +431,7 @@
           <li><span>エリア</span>板野町・上板町を中心に</li>
         </ul>
         <p class="menu-note">前もってご予約いただけると助かります。ご予約の変更・追加・キャンセルは当日の朝9時までにご連絡ください。</p>
-        <a class="btn btn-ghost" href="img/今月の献立.JPG" target="_blank" rel="noopener" data-kondate>献立表を大きく見る</a>
+        <a class="btn btn-ghost" href="img/今月の献立.JPG" target="_blank" rel="noopener" id="kondateOpen">献立表を大きく見る</a>
       </div>
     </div>
   </section>

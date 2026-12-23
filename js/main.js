@@ -9,18 +9,48 @@ gnav.addEventListener("click", e => {
   if (e.target.tagName === "A") { gnav.classList.remove("open"); toggle.setAttribute("aria-expanded", false); }
 });
 
-// 献立表：「今月の献立.jpg」（拡張子が小文字）で置かれた場合も表示できるようにする
-document.querySelectorAll("img[data-kondate]").forEach(img => {
+// 献立表：後ろの紙をタップすると手前に出す。手前の紙をタップすると画像を開く
+(() => {
+  const cards = [...document.querySelectorAll("#kondateStack .kondate")];
+  const openBtn = document.getElementById("kondateOpen");
+  const hint = document.getElementById("kondateHint");
+  const defaultHint = hint.textContent;
+  let front = cards[0];
+
+  const show = card => {
+    front = card;
+    // 選んだ紙を手前に、残りは新しい順のまま後ろに並べる
+    [card, ...cards.filter(c => c !== card)].forEach((c, i) => {
+      c.style.setProperty("--pos", i);
+      c.classList.toggle("is-front", i === 0);
+    });
+    openBtn.setAttribute("href", card.getAttribute("href"));
+    const past = card !== cards[0];
+    hint.classList.toggle("is-past", past);
+    hint.textContent = past ? `${card.dataset.title}の献立表を表示しています。` : defaultHint;
+  };
+  cards.forEach(card => card.addEventListener("click", e => {
+    if (card === front || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    show(card);
+  }));
+
+  // 「今月の献立.jpg」（拡張子が小文字）で置かれた場合も表示できるようにする
+  const img = document.querySelector("img[data-kondate]");
   const retry = () => {
     if (img.dataset.retried) return;
     img.dataset.retried = "1";
-    const alt = img.getAttribute("src").replace(/\.JPG$/, ".jpg");
-    img.src = alt;
-    document.querySelectorAll("a[data-kondate]").forEach(a => a.setAttribute("href", alt));
+    const src = img.getAttribute("src").replace(/\.JPG$/, ".jpg");
+    img.src = src;
+    cards[0].setAttribute("href", src);
+    show(front);
   };
   img.addEventListener("error", retry);
   if (img.complete && img.naturalWidth === 0) retry();
-});
+
+  if (cards.length < 2) hint.hidden = true;
+  show(front);
+})();
 
 // カード型スライダー（写真の一覧は tools/update_gallery.py が index.html に書き出す）
 (() => {
